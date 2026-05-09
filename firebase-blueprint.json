@@ -1,0 +1,102 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile data",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" }
+      }
+    },
+    "Treatment": {
+      "title": "Treatment",
+      "description": "A medical or wellness treatment plan",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["MEDICATION", "WELLNESS"] },
+        "name": { "type": "string" },
+        "clinic": { "type": "string" },
+        "status": { "type": "string", "enum": ["ACTIVE", "COMPLETED", "DISCONTINUED", "ARCHIVED"] },
+        "start_date": { "type": "string", "format": "date-time" }
+      }
+    },
+    "MedicationItem": {
+      "title": "Medication Item",
+      "description": "Individual drug and schedule within a treatment",
+      "type": "object",
+      "properties": {
+        "drug_name": { "type": "string" },
+        "dosage": { "type": "string" },
+        "consumption_type": { "type": "string" },
+        "frequency_per_day": { "type": "number" },
+        "times": { "type": "array", "items": { "type": "string" } },
+        "meal_relation": { "type": "string", "enum": ["BEFORE", "AFTER", "ANYTIME"] },
+        "duration_days": { "type": "number" },
+        "condition_note": { "type": "string" },
+        "status": { "type": "string", "enum": ["ACTIVE", "COMPLETED", "DISCONTINUED"] }
+      }
+    },
+    "WellnessSession": {
+      "title": "Wellness Session",
+      "description": "Recurring session within a wellness treatment",
+      "type": "object",
+      "properties": {
+        "session_number": { "type": "number" },
+        "scheduled_date": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["PENDING", "COMPLETED", "SKIPPED"] }
+      }
+    },
+    "Reminder": {
+      "title": "Reminder",
+      "description": "Actual scheduled event for medication or wellness",
+      "type": "object",
+      "properties": {
+        "treatment_id": { "type": "string" },
+        "ref_id": { "type": "string" },
+        "ref_type": { "type": "string", "enum": ["MEDICATION_ITEM", "WELLNESS_SESSION"] },
+        "scheduled_at": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["PENDING", "TAKEN", "SNOOZED", "SKIPPED", "IGNORED", "EXPIRED"] },
+        "actioned_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Checkin": {
+      "title": "Checkin",
+      "description": "User feedback and mood tracking",
+      "type": "object",
+      "properties": {
+        "treatment_id": { "type": "string" },
+        "checkin_date": { "type": "string", "format": "date-time" },
+        "mood": { "type": "string", "enum": ["WORSE", "SAME", "BETTER"] },
+        "notes": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/users/{userId}/treatments/{treatmentId}": {
+      "schema": "Treatment",
+      "description": "Treatments for a user"
+    },
+    "/users/{userId}/treatments/{treatmentId}/medication_items/{itemId}": {
+      "schema": "MedicationItem",
+      "description": "Medication items in a treatment"
+    },
+    "/users/{userId}/treatments/{treatmentId}/wellness_sessions/{sessionId}": {
+      "schema": "WellnessSession",
+      "description": "Wellness sessions in a treatment"
+    },
+    "/users/{userId}/reminders/{reminderId}": {
+      "schema": "Reminder",
+      "description": "Reminders for a user"
+    },
+    "/users/{userId}/checkins/{checkinId}": {
+      "schema": "Checkin",
+      "description": "User check-ins"
+    }
+  }
+}
